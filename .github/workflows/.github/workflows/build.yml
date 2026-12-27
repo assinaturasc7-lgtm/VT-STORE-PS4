@@ -1,0 +1,29 @@
+
+name: Build VT STORE PKG
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar OpenOrbis e compilar
+        uses: OpenOrbis/toolchain-action@main
+        with:
+          version: v0.5.1
+          command: |
+            if [ ! -f Makefile ]; then
+              echo "Projeto nativo ainda não configurado."
+              exit 1
+            fi
+            make
+            if [ ! -f pkg/VTSTORE.gp4 ]; then
+              echo "Arquivo GP4 ainda não configurado."
+              exit 1
+            fi
+            PkgTool.Core pkg_build pkg/VTSTORE.gp4 .
