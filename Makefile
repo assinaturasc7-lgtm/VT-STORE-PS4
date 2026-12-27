@@ -1,29 +1,23 @@
+OO_PS4_TOOLCHAIN ?= $(shell echo $$OO_PS4_TOOLCHAIN)
 
-TOOLCHAIN := $(OO_PS4_TOOLCHAIN)
-PROJDIR := VT_STORE
-INTDIR := $(PROJDIR)/x64/Debug
+CC = $(OO_PS4_TOOLCHAIN)/bin/prospero-clang
 
-CPPFILES := $(wildcard $(PROJDIR)/*.cpp)
-OBJS := $(patsubst $(PROJDIR)/%.cpp,$(INTDIR)/%.o,$(CPPFILES))
+TARGET = VTSTORE
+TITLE_ID = VTST00001
 
-CXX := clang++
-LD := ld.lld
+SRC = VT_STORE/main.cpp
+OUT = build
 
-CXXFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -c -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include -isystem $(TOOLCHAIN)/include/c++/v1
+CFLAGS = -O2 -Wall
+LDFLAGS =
 
-LDFLAGS := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x --eh-frame-hdr -L$(TOOLCHAIN)/lib -lc -lkernel -lc++ $(TOOLCHAIN)/lib/crt1.o
+all: $(OUT)/$(TARGET).elf
 
-all: eboot.bin
+$(OUT):
+	mkdir -p $(OUT)
 
-$(INTDIR):
-	mkdir -p $(INTDIR)
-
-$(INTDIR)/%.o: $(PROJDIR)/%.cpp | $(INTDIR)
-	$(CXX) $(CXXFLAGS) -o $@ $<
-
-eboot.bin: $(OBJS)
-	$(LD) $(OBJS) -o $(INTDIR)/VT_STORE.elf $(LDFLAGS)
-	$(TOOLCHAIN)/bin/linux/create-fself -in=$(INTDIR)/VT_STORE.elf -out=$(INTDIR)/VT_STORE.oelf --eboot "eboot.bin" --paid 0x3800000000000011
+$(OUT)/$(TARGET).elf: $(SRC) | $(OUT)
+	$(CC) $(CFLAGS) $(SRC) -o $@ $(LDFLAGS)
 
 clean:
-	rm -rf $(INTDIR) eboot.bin
+	rm -rf $(OUT)
