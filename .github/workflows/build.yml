@@ -1,6 +1,8 @@
+
 name: Build VT STORE PKG
 
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -15,4 +17,10 @@ jobs:
           echo "Verificando projeto VT STORE"
           ls -la
           echo "Verificando Makefile"
+          test -f Makefile
           cat Makefile
+
+      - name: Verificar código
+        run: |
+          test -f VT_STORE/main.cpp
+          echo "Código principal encontrado!"
