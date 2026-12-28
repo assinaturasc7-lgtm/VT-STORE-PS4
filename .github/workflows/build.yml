@@ -12,15 +12,21 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v5
 
+      - name: Preparar ambiente
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld make
+
       - name: Verificar arquivos
         run: |
-          echo "Verificando projeto VT STORE"
-          ls -la
-          echo "Verificando Makefile"
           test -f Makefile
-          cat Makefile
-
-      - name: Verificar código
-        run: |
           test -f VT_STORE/main.cpp
-          echo "Código principal encontrado!"
+          test -f sce_sys/icon0.png
+          echo "Arquivos da VT STORE encontrados!"
+
+      - name: Verificar compiladores
+        run: |
+          clang --version
+          clang++ --version
+          ld.lld --version
+          make --version
