@@ -1,4 +1,3 @@
-
 name: Build VT STORE PKG
 
 on:
@@ -16,25 +15,12 @@ jobs:
         run: |
           docker pull openorbisofficial/toolchain:v0.5.1
 
-            - name: Verificar projeto
-        
-      - name: Compilar VT STORE
-              - name: Verificar PKG
-       run: |      
-         - name: Disponibilizar PKG
-        uses: actions/upload-artifact@v4
-        with:
-          name: VT-STORE-PKG
-          path: "**/*.pkg"
-          if-no-files-found: error
-          find . -type f -name "*.pkg"
-          test -n "$(find . -type f -name '*.pkg' -print -quit)"
+      - name: Verificar projeto
         run: |
-          docker run --rm \
-            -v "$GITHUB_WORKSPACE:/workspace" \
-            -w /workspace \
-            openorbisofficial/toolchain:v0.5.1 \
-            make
+          test -f Makefile
+          test -f VT_STORE/main.cpp
+          test -f sce_sys/icon0.png
+
       - name: Compilar VT STORE
         run: |
           docker run --rm \
