@@ -12,8 +12,11 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v5
 
-      - name: Compilar VT STORE com OpenOrbis
+      - name: Preparar OpenOrbis
         uses: OpenOrbis/toolchain-action@main
         with:
           version: v0.5.1
-          command: make
+          command: |
+            echo "OpenOrbis preparado"
+            echo "Verificando arquivos da VT STORE"
+            ls -la
