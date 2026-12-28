@@ -1,6 +1,6 @@
 name: Build VT STORE PKG
 
-on:
+'on':
   workflow_dispatch:
 
 jobs:
@@ -11,18 +11,17 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v4
 
-      - name: Compilar VT STORE
+      - name: Preparar OpenOrbis e compilar
         uses: OpenOrbis/toolchain-action@main
         with:
           version: v0.5.1
           command: |
             make clean
             make
-            test -f IV0000-VTST00001_00-VTSTORE000000000.pkg
 
-      - name: Disponibilizar PKG
+      - name: Salvar pacote
         uses: actions/upload-artifact@v4
         with:
           name: VT-STORE-PKG
-          path: IV0000-VTST00001_00-VTSTORE000000000.pkg
+          path: "*.pkg"
           if-no-files-found: error
