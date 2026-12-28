@@ -20,7 +20,13 @@ jobs:
         
       - name: Compilar VT STORE
               - name: Verificar PKG
-       run: |
+       run: |      
+         - name: Disponibilizar PKG
+        uses: actions/upload-artifact@v4
+        with:
+          name: VT-STORE-PKG
+          path: "**/*.pkg"
+          if-no-files-found: error
           find . -type f -name "*.pkg"
           test -n "$(find . -type f -name '*.pkg' -print -quit)"
         run: |
