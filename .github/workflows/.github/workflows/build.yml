@@ -19,6 +19,10 @@ jobs:
             - name: Verificar projeto
         
       - name: Compilar VT STORE
+              - name: Verificar PKG
+       run: |
+          find . -type f -name "*.pkg"
+          test -n "$(find . -type f -name '*.pkg' -print -quit)"
         run: |
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/workspace" \
