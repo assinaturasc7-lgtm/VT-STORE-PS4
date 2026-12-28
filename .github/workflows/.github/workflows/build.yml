@@ -16,7 +16,7 @@ jobs:
         run: |
           docker pull openorbisofficial/toolchain:v0.5.1
 
-      - name: Verificar projeto
+            - name: Verificar projeto
         run: |
           test -f Makefile
           test -f VT_STORE/main.cpp
