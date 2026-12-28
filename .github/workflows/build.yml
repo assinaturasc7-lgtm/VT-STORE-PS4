@@ -12,21 +12,8 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v5
 
-      - name: Preparar ambiente
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang lld make
-
-      - name: Verificar arquivos
-        run: |
-          test -f Makefile
-          test -f VT_STORE/main.cpp
-          test -f sce_sys/icon0.png
-          echo "Arquivos da VT STORE encontrados!"
-
-      - name: Verificar compiladores
-        run: |
-          clang --version
-          clang++ --version
-          ld.lld --version
-          make --version
+      - name: Compilar VT STORE com OpenOrbis
+        uses: OpenOrbis/toolchain-action@main
+        with:
+          version: v0.5.4
+          command: make
