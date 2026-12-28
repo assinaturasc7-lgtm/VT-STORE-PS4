@@ -1,6 +1,8 @@
+
 name: Build VT STORE PKG
 
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -8,19 +10,22 @@ jobs:
 
     steps:
       - name: Baixar projeto
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Preparar OpenOrbis e compilar
-        uses: OpenOrbis/toolchain-action@main
-        with:
-          version: v0.5.1
-          command: |
-            make clean
+      - name: Preparar OpenOrbis
+        run: |
+          docker pull openorbisofficial/toolchain:v0.5.1
+
+      - name: Verificar projeto
+        run: |
+          test -f Makefile
+          test -f VT_STORE/main.cpp
+          test -f sce_sys/icon0.png
+
+      - name: Compilar VT STORE
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            openorbisofficial/toolchain:v0.5.1 \
             make
-
-      - name: Salvar pacote
-        uses: actions/upload-artifact@v4
-        with:
-          name: VT-STORE-PKG
-          path: "*.pkg"
-          if-no-files-found: error
