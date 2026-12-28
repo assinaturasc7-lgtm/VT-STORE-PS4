@@ -12,11 +12,9 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v5
 
-      - name: Preparar OpenOrbis
-        uses: OpenOrbis/toolchain-action@main
-        with:
-          version: v0.5.1
-          command: |
-            echo "OpenOrbis preparado"
-            echo "Verificando arquivos da VT STORE"
-            ls -la
+      - name: Verificar Docker
+        run: |
+          docker --version
+          echo "VT STORE: arquivos preparados"
+          ls -la
+          
