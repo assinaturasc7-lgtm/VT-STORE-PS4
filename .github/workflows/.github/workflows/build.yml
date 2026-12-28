@@ -17,11 +17,14 @@ jobs:
           docker pull openorbisofficial/toolchain:v0.5.1
 
             - name: Verificar projeto
+        
+      - name: Compilar VT STORE
         run: |
-          test -f Makefile
-          test -f VT_STORE/main.cpp
-          test -f sce_sys/icon0.png
-
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            openorbisofficial/toolchain:v0.5.1 \
+            make
       - name: Compilar VT STORE
         run: |
           docker run --rm \
